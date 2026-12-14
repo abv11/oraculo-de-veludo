@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141d18">
+  <meta name="description" content="Um espaço de estudo e contemplação do Tarot e da cartomancia, com tiragens, grimório e diário pessoal.">
+  <title>O Oráculo de Veludo — Tarot & Cartomancia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="page-frame">
+    <header class="site-header">
+      <a class="brand" href="#oracle" aria-label="O Oráculo de Veludo, início">
+        <span class="brand-mark" aria-hidden="true">❖</span>
+        <span class="brand-name">O Oráculo <small>de Veludo</small></span>
+      </a>
+      <p class="header-motto">Um gabinete para os símbolos, a memória e a reflexão</p>
+      <div class="header-tools">
+        <button class="tool-button" id="candle-toggle" type="button" aria-pressed="false">Luz de velas</button>
+        <button class="tool-button" id="sound-toggle" type="button" aria-pressed="false" title="Ativar som suave de papel">Som: mudo</button>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Navegação principal">
+      <button class="nav-tab active" type="button" data-view="oracle" aria-selected="true">Mesa de Tiragem</button>
+      <button class="nav-tab" type="button" data-view="grimoire" aria-selected="false">Grimório</button>
+      <button class="nav-tab" type="button" data-view="teachings" aria-selected="false">História &amp; Ensinamentos</button>
+      <button class="nav-tab" type="button" data-view="journal" aria-selected="false">Meu Diário</button>
+    </nav>
+
+    <main>
+      <section class="view active" id="view-oracle" aria-labelledby="oracle-heading">
+        <div class="section-heading">
+          <p class="eyebrow">❧ A mesa está posta ❧</p>
+          <h1 id="oracle-heading">Mesa de Tiragem</h1>
+          <p>Escolha um método, formule sua intenção e acolha os símbolos como convites à reflexão.</p>
+        </div>
+        <div class="oracle-layout">
+          <aside class="control-panel parchment">
+            <h2>Preparar a consulta</h2>
+            <label class="field-label" for="question">Pergunta ou intenção <span>(opcional)</span></label>
+            <textarea id="question" rows="3" placeholder="O que desejo compreender com mais clareza?"></textarea>
+            <label class="field-label" for="deck-select">Baralho</label>
+            <select id="deck-select">
+              <option value="tarot">Tarot completo — 78 cartas</option>
+              <option value="major">Arcanos Maiores — 22 cartas</option>
+              <option value="playing">Baralho comum — 52 cartas</option>
+            </select>
+            <label class="switch-row"><span>Permitir cartas invertidas</span><input id="reversals-toggle" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+            <label class="field-label" for="spread-select">Método de tiragem</label>
+            <select id="spread-select"></select>
+            <p class="spread-description" id="spread-description"></p>
+            <div class="draw-actions">
+              <button class="gold-button" id="draw-auto" type="button">Embaralhar e tirar sozinho</button>
+              <button class="outline-button" id="draw-manual" type="button">Escolher minhas cartas</button>
+            </div>
+            <p class="method-note">A leitura é uma prática simbólica para reflexão; não substitui aconselhamento profissional nem determina o futuro.</p>
+          </aside>
+          <section class="reading-area" aria-live="polite">
+            <div class="table-top" id="table-top">
+              <div class="table-placeholder"><span>✦</span><p>Escolha uma tiragem para abrir a mesa</p><span>✦</span></div>
+            </div>
+            <div class="reading-actions hidden" id="reading-actions">
+              <p id="draw-status"></p>
+              <button class="outline-button hidden" id="reveal-all" type="button">Revelar todas</button>
+            </div>
+            <div class="reading-results hidden" id="reading-results"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-grimoire" aria-labelledby="grimoire-heading">
+        <div class="section-heading">
+          <p class="eyebrow">❧ Liber Symbolorum ❧</p>
+          <h1 id="grimoire-heading">O Grimório</h1>
+          <p>Uma pequena biblioteca de 130 cartas para estudo atento e consulta.</p>
+        </div>
+        <div class="library-tools">
+          <label class="search-box"><span class="sr-only">Buscar cartas</span><input id="card-search" type="search" placeholder="Buscar por carta, símbolo ou palavra-chave…"></label>
+          <div class="filter-row" id="grimoire-filters" aria-label="Filtrar cartas"></div>
+        </div>
+        <p class="result-count" id="result-count"></p>
+        <div class="card-library" id="card-library"></div>
+      </section>
+
+      <section class="view" id="view-teachings" aria-labelledby="teachings-heading">
+        <div class="section-heading">
+          <p class="eyebrow">❧ Folia Sapientiae ❧</p>
+          <h1 id="teachings-heading">História &amp; Ensinamentos</h1>
+          <p>Contexto histórico, vocabulário simbólico e práticas para uma leitura consciente.</p>
+        </div>
+        <div class="teachings-layout">
+          <aside class="chapter-nav parchment">
+            <h2>Neste capítulo</h2>
+            <a href="#history-origin">A origem do Tarot</a>
+            <a href="#history-cartomancy">Cartomancia e baralho comum</a>
+            <a href="#history-reading">Como ler as cartas</a>
+            <a href="#history-ethics">Ética e mentalidade</a>
+          </aside>
+          <article class="book-page parchment">
+            <section id="history-origin">
+              <p class="eyebrow">Capítulo I · Memória das cartas</p>
+              <h2>A origem histórica do Tarot</h2>
+              <p>O Tarot nasceu como jogo de cartas no norte da Itália do século XV. Os primeiros baralhos conhecidos, entre eles os luxuosos <em>Visconti-Sforza</em>, foram encomendados por famílias nobres e combinavam cartas de naipe com triunfos alegóricos. Chamava-se <em>trionfi</em> ou <em>tarocchi</em> a esse jogo; sua função documentada era lúdica e social, não a adivinhação.</p>
+              <p>No século XVIII, estudiosos franceses passaram a atribuir às cartas uma sabedoria antiga. Antoine Court de Gébelin relacionou o Tarot a tradições egípcias sem evidência histórica, e Jean-Baptiste Alliette, conhecido como Etteilla, publicou métodos de leitura e um baralho próprio. Essas ideias ajudaram a formar a cartomancia esotérica moderna, mas devem ser distinguidas da origem renascentista comprovável.</p>
+              <p>No fim do século XIX, a Ordem Hermética da Aurora Dourada desenvolveu correspondências entre cartas, astrologia, elementos e cabala. Em 1909, Arthur Edward Waite e a artista Pamela Colman Smith publicaram o baralho Rider–Waite–Smith: uma edição influente por apresentar cenas ilustradas também nos Arcanos Menores. O Tarot contemporâneo reúne, portanto, história do jogo, arte e muitas camadas posteriores de interpretação.</p>
+            </section>
+            <section id="history-cartomancy">
+              <p class="eyebrow">Capítulo II · Dois caminhos de leitura</p>
+              <h2>Cartomancia e baralho comum</h2>
+              <p>Cartomancia é a prática de interpretar cartas por meio de convenções simbólicas, narrativas e intuitivas. Pode usar Tarot, baralho comum ou outros oráculos. Um baralho francês comum possui 52 cartas em quatro naipes; sua estrutura guarda parentesco com os naipes dos Arcanos Menores, embora a história dos baralhos europeus seja complexa e não se reduza a uma única linha de descendência.</p>
+              <p>O Tarot tradicional acrescenta 22 trunfos, hoje chamados Arcanos Maiores, além das 56 cartas de naipe. A sequência dos Maiores costuma ser lida como jornada arquetípica — a chamada Jornada do Louco —, uma metáfora útil para mudanças e aprendizados, não uma narrativa histórica fixa. O baralho comum não contém esses 22 trunfos, mas oferece leituras ricas por naipe, número e figura.</p>
+            </section>
+            <section id="history-reading">
+              <p class="eyebrow">Capítulo III · Gramática simbólica</p>
+              <h2>Como ler as cartas</h2>
+              <h3>Os quatro elementos e naipes</h3>
+              <p><strong>Paus / Fogo:</strong> impulso, criação, vontade e ação. <strong>Copas / Água:</strong> sentimentos, vínculos, imaginação e receptividade. <strong>Espadas / Ar:</strong> pensamento, comunicação, conflito e busca da verdade. <strong>Ouros / Terra:</strong> corpo, recursos, trabalho, tempo e estabilidade material.</p>
+              <h3>Números, arquétipos e figuras</h3>
+              <p>Os Arcanos Maiores evocam imagens amplas de passagem e transformação. Nas cartas numeradas, o Ás inaugura uma possibilidade; os números seguintes mostram desenvolvimento, tensão, integração e conclusão no Dez. As cartas da corte — Pajem, Cavaleiro, Rainha e Rei — podem representar pessoas, modos de agir ou diferentes graus de maturidade de um elemento. Essas associações variam entre escolas; use-as como vocabulário, não como regras universais.</p>
+              <h3>Formular uma boa pergunta</h3>
+              <p>Perguntas abertas tendem a favorecer reflexão: “Que atitude pode me ajudar nesta situação?” ou “O que preciso considerar ao tomar esta decisão?”. Evite perguntas fatalistas que entreguem toda a agência às cartas; prefira explorar opções, limites, recursos e próximos passos.</p>
+            </section>
+            <section id="history-ethics">
+              <p class="eyebrow">Capítulo IV · Responsabilidade do leitor</p>
+              <h2>Ética e mentalidade</h2>
+              <p>Uma leitura respeitosa preserva a autonomia de quem consulta, evita diagnosticar, ameaçar ou prometer resultados certos e cuida da privacidade. O Tarot pode funcionar como espelho simbólico e ferramenta de reflexão; não é sentença imutável, prova factual nem substituto de cuidados médicos, psicológicos, jurídicos ou financeiros. A interpretação mais fértil combina curiosidade, contexto e senso crítico.</p>
+              <p class="closing-quote">“As imagens oferecem perguntas; a escolha do caminho continua pertencendo a quem o percorre.”</p>
+            </section>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-journal" aria-labelledby="journal-heading">
+        <div class="section-heading">
+          <p class="eyebrow">❧ Memoria Oraculi ❧</p>
+          <h1 id="journal-heading">Meu Diário de Tiragens</h1>
+          <p>Suas leituras salvas permanecem neste navegador. Anote o que ressoa e o que deseja observar.</p>
+        </div>
+        <div id="journal-list" class="journal-list"></div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>✦</span> Feito para estudo, contemplação e liberdade de escolha <span>✦</span></footer>
+  </div>
+
+  <dialog class="card-dialog" id="card-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Fechar">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./js/cards-tarot.js"></script>
+  <script src="./js/cards-playing.js"></script>
+  <script src="./js/svg-art.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
